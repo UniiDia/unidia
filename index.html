@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UniDia</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; font-family: system-ui, sans-serif; }
+      #app { display: flex; flex-direction: column; height: 100%; }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #ddd; }
+      .toolbar .sep { width: 1px; height: 20px; background: #ddd; }
+      .toolbar .hint { margin-left: 8px; color: #888; font-size: 12px; }
+      .toolbar .status { margin-left: auto; color: #666; font-size: 13px; }
+      .templates { width: min(28rem, 92vw); border: 1px solid #ccd4db; border-radius: 12px; padding: 20px; }
+      .templates::backdrop { background: #19273866; }
+      .templates h2 { margin: 0 0 16px; font-size: 1.15rem; }
+      .template-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .template-grid button { display: grid; gap: 6px; padding: 16px; text-align: left; border: 1px solid #b8c7d0; border-radius: 6px; background: #f6fafc; cursor: pointer; }
+      .template-grid button:hover, .template-grid button:focus-visible { background: #e4f1fa; }
+      .templates form { margin-top: 16px; text-align: right; }
+      .canvas-pane svg:has([data-chart-part]) { overflow: visible; }
+      svg.unidia-editable [data-chart-part] { cursor: grab; pointer-events: visiblePainted; }
+      svg.unidia-editable [data-chart-part]:active { cursor: grabbing; }
+      .panes { display: flex; flex: 1; min-height: 0; }
+      /* REQ-10: 코드 영역과 캔버스는 항상 함께 표시 */
+      .code-pane { width: 40%; border-right: 1px solid #ddd; display: flex; }
+      .code-pane textarea { flex: 1; border: 0; padding: 12px; font: 14px/1.5 ui-monospace, monospace; resize: none; outline: none; }
+      .canvas-pane { flex: 1; overflow: auto; padding: 12px; }
+      .error { color: #b00020; white-space: pre-wrap; font-size: 13px; }
+      /* GUI 편집 (REQ-02) */
+      svg.unidia-editable { user-select: none; touch-action: none; }
+      svg.unidia-editable g.node { cursor: move; }
+      svg.unidia-editable .unidia-handle { cursor: nwse-resize; }
+      /* 엣지 경로 조정 (REQ-05) */
+      svg.unidia-editable .unidia-edge-hit { cursor: pointer; }
+      svg.unidia-editable .unidia-waypoint { cursor: move; }
+      svg.unidia-editable .unidia-endpoint { cursor: crosshair; }
+      /* 시퀀스 다이어그램: 참여자 좌우 이동, 메시지 위아래 이동 */
+      svg.unidia-editable [data-unidia-participant] { cursor: ew-resize; }
+      svg.unidia-editable .unidia-message-hit { cursor: ns-resize; }
+    </style>
+    <script type="module" crossorigin src="/unidia/assets/index-CErGqip-.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
